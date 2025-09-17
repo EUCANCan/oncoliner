@@ -42,10 +42,12 @@ def _prefilter_windows(df_truth, df_test, window_fields, window_radius):
     if len(df_truth) == 0 or len(df_test) == 0:
         # If either dataframe is empty, return empty masks
         return prefiltering_truth_mask, prefiltering_test_mask
+    df_truth_fields = df_truth[window_fields].astype(int)
+    df_test_fields = df_test[window_fields].astype(int)
     for window_field in window_fields:
         # Sort each dataframe by the window field
-        df_sorted_truth = df_truth.sort_values(by=window_field)
-        df_sorted_test = df_test.sort_values(by=window_field)
+        df_sorted_truth = df_truth_fields.sort_values(by=window_field)
+        df_sorted_test = df_test_fields.sort_values(by=window_field)
         test_index = 0
         for truth_index in range(len(df_sorted_truth)):
             test_value = df_sorted_test.iloc[test_index][window_field]
