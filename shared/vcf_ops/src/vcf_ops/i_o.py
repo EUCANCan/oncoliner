@@ -87,7 +87,10 @@ def _write_raw_file(f, header: pysam.VariantHeader, variant_record_list: Sequenc
         # Reset samples if they are not the same in all VCFs
         if not same_formats or not same_samples:
             # Remove all format fields except GT for compatibility between VCFs
-            variant_record.format = ['GT']
+            if 'GT' not in variant_record.format:
+                variant_record.format = []
+            else:
+                variant_record.format = ['GT']
         if not same_samples:
             variant_record.samples = dummy_samples
         if remove_chr:
